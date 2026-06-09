@@ -1,0 +1,26 @@
+const questions = [
+{
+subject:"Physics",
+question:"Which frequency is ultrasound?",
+options:["10Hz","100Hz","25000Hz","500Hz"],
+answer:2
+},
+{
+subject:"Chemistry",
+question:"What is the smallest particle of an element?",
+options:["Molecule","Atom","Cell","Ion"],
+answer:1
+},
+{
+subject:"Biology",
+question:"Where does photosynthesis occur?",
+options:["Root","Leaf","Stem","Flower"],
+answer:1
+},
+{
+subject:"Mathematics",
+question:"What is 5 × 6?",
+options:["25","30","35","40"],
+answer:1
+}
+];
