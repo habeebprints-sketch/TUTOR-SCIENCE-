@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Tutor Pro</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:0;
+background:#f4f4f4;
+}
+
+.dark{
+background:#121212;
+color:white;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+.dark .card{
+background:#222;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+button{
+padding:10px;
+margin-top:10px;
+border:none;
+background:#0d6efd;
+color:white;
+cursor:pointer;
+width:100%;
+}
+
+.subject{
+display:none;
+}
+
+.quiz button{
+margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🧠 Science Tutor Pro</h1>
+</header>
+
+<div class="container">
+
+<div class="card" id="loginPage">
+<h2>Login</h2>
+
+<select id="role">
+<option>User</option>
+<option>Admin</option>
+</select>
+
+<input id="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" style="display:none;">
+
+<div class="card">
+<button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<h2 id="welcome"></h2>
+
+<p>Score: <span id="score">0</span></p>
+</div>
+
+<div class="card">
+
+<h3>Subjects</h3>
+
+<button onclick="showSubject('physics')">Physics</button>
+
+<button onclick="showSubject('chemistry')">Chemistry</button>
+
+<button onclick="showSubject('biology')">Biology</button>
+
+<button onclick="showSubject('maths')">Mathematics</button>
+
+<button onclick="showSubject('fmaths')">Further Maths</button>
+
+</div>
+
+<div id="physics" class="card subject">
+<h2>Physics</h2>
+<p>Sound Waves</p>
+<p>Infrasound: Below 20Hz</p>
+<p>Ultrasound: Above 20,000Hz</p>
+</div>
+
+<div id="chemistry" class="card subject">
+<h2>Chemistry</h2>
+<p>Atoms are the smallest particles of elements.</p>
+</div>
+
+<div id="biology" class="card subject">
+<h2>Biology</h2>
+<p>Photosynthesis is how plants make food.</p>
+</div>
+
+<div id="maths" class="card subject">
+<h2>Mathematics</h2>
+<p>Linear Equation: y = mx + c</p>
+</div>
+
+<div id="fmaths" class="card subject">
+<h2>Further Mathematics</h2>
+<p>Differential Calculus studies rates of change.</p>
+</div>
+
+<div class="card quiz">
+
+<h2>Quiz</h2>
+
+<p>Which frequency is ultrasound?</p>
+
+<button onclick="check(false)">10Hz</button>
+
+<button onclick="check(false)">500Hz</button>
+
+<button onclick="check(true)">25000Hz</button>
+
+<button onclick="check(false)">100Hz</button>
+
+<p id="result"></p>
+
+</div>
+
+<div class="card" id="adminPanel" style="display:none;">
+<h2>Admin Panel</h2>
+
+<input placeholder="Add Topic">
+
+<button>Add Topic</button>
+
+<input placeholder="Add Quiz Question">
+
+<button>Add Question</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let score = Number(localStorage.getItem("score")) || 0;
+
+document.getElementById("score").innerText = score;
+
+function login(){
+
+let role=document.getElementById("role").value;
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("welcome").innerText=
+"Welcome " + role;
+
+if(role==="Admin"){
+document.getElementById("adminPanel").style.display="block";
+}
+}
+
+function showSubject(id){
+
+document.querySelectorAll(".subject")
+.forEach(x=>x.style.display="none");
+
+document.getElementById(id).style.display="block";
+}
+
+function check(correct){
+
+if(correct){
+
+score++;
+
+localStorage.setItem("score",score);
+
+document.getElementById("score").innerText=score;
+
+document.getElementById("result").innerHTML=
+"✅ Correct";
+
+}else{
+
+document.getElementById("result").innerHTML=
+"❌ Wrong";
+
+}
+}
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark");
+
+}
+</script>
+
+</body>
+  </html>
